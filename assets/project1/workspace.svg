@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 1170" width="1160" height="1170" font-family="Arial, Malgun Gothic, sans-serif" fill="#20334a">
+<title>StudioXBE 작업 공간 ERD</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<style>.edge{fill:none;stroke:#39495a;stroke-width:1.8;stroke-linejoin:round}.grid{stroke:#afbac6;stroke-width:1;fill:none}</style>
+<g transform="translate(50 24)"><rect width="300" height="148" fill="white"/><rect width="300" height="36" fill="#294a68"/><text x="150" y="24" fill="white" font-size="19" font-weight="bold" text-anchor="middle">users</text><path class="grid" d="M39 36V148M227 36V148"/>
+<path class="grid" d="M0 36H300"/><text x="19" y="55" font-size="13" text-anchor="middle" font-weight="bold" fill="#9b5400">PK</text><text x="47" y="55" font-size="15">user_id</text><text x="234" y="55" font-size="14" fill="#48596b">Long</text>
+<path class="grid" d="M0 64H300"/><text x="19" y="83" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72">UK</text><text x="47" y="83" font-size="15">email</text><text x="234" y="83" font-size="14" fill="#48596b">String</text>
+<path class="grid" d="M0 92H300"/><text x="19" y="111" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72">UK</text><text x="47" y="111" font-size="15">googleSub</text><text x="234" y="111" font-size="14" fill="#48596b">String</text>
+<path class="grid" d="M0 120H300"/><text x="19" y="139" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="139" font-size="15">username</text><text x="234" y="139" font-size="14" fill="#48596b">String</text>
+<rect width="300" height="148" fill="none" stroke="#294a68" stroke-width="1.6"/></g>
+<g transform="translate(50 250)"><rect width="300" height="176" fill="white"/><rect width="300" height="36" fill="#294a68"/><text x="150" y="24" fill="white" font-size="19" font-weight="bold" text-anchor="middle">folder_managers</text><path class="grid" d="M39 36V176M227 36V176"/>
+<path class="grid" d="M0 36H300"/><text x="19" y="55" font-size="13" text-anchor="middle" font-weight="bold" fill="#9b5400">PK</text><text x="47" y="55" font-size="15">folder_manager_id</text><text x="234" y="55" font-size="14" fill="#48596b">Long</text>
+<path class="grid" d="M0 64H300"/><text x="19" y="83" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72">FK</text><text x="47" y="83" font-size="15">user_id</text><text x="234" y="83" font-size="14" fill="#48596b">Long</text>
+<path class="grid" d="M0 92H300"/><text x="19" y="111" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72">FK</text><text x="47" y="111" font-size="15">folder_id</text><text x="234" y="111" font-size="14" fill="#48596b">Long</text>
+<path class="grid" d="M0 120H300"/><text x="19" y="139" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="139" font-size="15">permission</text><text x="234" y="139" font-size="14" fill="#48596b">Enum</text>
+<path class="grid" d="M0 148H300"/><text x="19" y="167" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="167" font-size="15">link_mode</text><text x="234" y="167" font-size="14" fill="#48596b">Enum</text>
+<rect width="300" height="176" fill="none" stroke="#294a68" stroke-width="1.6"/></g>
+<g transform="translate(50 490)"><rect width="300" height="148" fill="white"/><rect width="300" height="36" fill="#294a68"/><text x="150" y="24" fill="white" font-size="19" font-weight="bold" text-anchor="middle">closure_folders</text><path class="grid" d="M39 36V148M227 36V148"/>
+<path class="grid" d="M0 36H300"/><text x="19" y="55" font-size="13" text-anchor="middle" font-weight="bold" fill="#9b5400">PK</text><text x="47" y="55" font-size="15">closure_folder_id</text><text x="234" y="55" font-size="14" fill="#48596b">Long</text>
+<path class="grid" d="M0 64H300"/><text x="19" y="83" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72">FK</text><text x="47" y="83" font-size="15">ancestor_folder_id</text><text x="234" y="83" font-size="14" fill="#48596b">Long</text>
+<path class="grid" d="M0 92H300"/><text x="19" y="111" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72">FK</text><text x="47" y="111" font-size="15">descendant_folder_id</text><text x="234" y="111" font-size="14" fill="#48596b">Long</text>
+<path class="grid" d="M0 120H300"/><text x="19" y="139" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="139" font-size="15">depth</text><text x="234" y="139" font-size="14" fill="#48596b">int</text>
+<rect width="300" height="148" fill="none" stroke="#294a68" stroke-width="1.6"/></g>
+<g transform="translate(50 780)"><rect width="300" height="120" fill="white"/><rect width="300" height="36" fill="#294a68"/><text x="150" y="24" fill="white" font-size="19" font-weight="bold" text-anchor="middle">items</text><path class="grid" d="M39 36V120M227 36V120"/>
+<path class="grid" d="M0 36H300"/><text x="19" y="55" font-size="13" text-anchor="middle" font-weight="bold" fill="#9b5400">PK</text><text x="47" y="55" font-size="15">item_idx</text><text x="234" y="55" font-size="14" fill="#48596b">Long</text>
+<path class="grid" d="M0 64H300"/><text x="19" y="83" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="83" font-size="15">category</text><text x="234" y="83" font-size="14" fill="#48596b">Enum</text>
+<path class="grid" d="M0 92H300"/><text x="19" y="111" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="111" font-size="15">url</text><text x="234" y="111" font-size="14" fill="#48596b">String</text>
+<rect width="300" height="120" fill="none" stroke="#294a68" stroke-width="1.6"/></g>
+<g transform="translate(430 250)"><rect width="300" height="204" fill="white"/><rect width="300" height="36" fill="#294a68"/><text x="150" y="24" fill="white" font-size="19" font-weight="bold" text-anchor="middle">folders</text><path class="grid" d="M39 36V204M227 36V204"/>
+<path class="grid" d="M0 36H300"/><text x="19" y="55" font-size="13" text-anchor="middle" font-weight="bold" fill="#9b5400">PK</text><text x="47" y="55" font-size="15">folder_id</text><text x="234" y="55" font-size="14" fill="#48596b">Long</text>
+<path class="grid" d="M0 64H300"/><text x="19" y="83" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72">FK</text><text x="47" y="83" font-size="15">parent_folder</text><text x="234" y="83" font-size="14" fill="#48596b">Long</text>
+<path class="grid" d="M0 92H300"/><text x="19" y="111" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="111" font-size="15">name</text><text x="234" y="111" font-size="14" fill="#48596b">String</text>
+<path class="grid" d="M0 120H300"/><text x="19" y="139" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="139" font-size="15">acl_root_folder_id</text><text x="234" y="139" font-size="14" fill="#48596b">Long</text>
+<path class="grid" d="M0 148H300"/><text x="19" y="167" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="167" font-size="15">folder_type</text><text x="234" y="167" font-size="14" fill="#48596b">Enum</text>
+<path class="grid" d="M0 176H300"/><text x="19" y="195" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="195" font-size="15">link_mode</text><text x="234" y="195" font-size="14" fill="#48596b">Enum</text>
+<rect width="300" height="204" fill="none" stroke="#294a68" stroke-width="1.6"/></g>
+<g transform="translate(430 570)"><rect width="300" height="232" fill="white"/><rect width="300" height="36" fill="#294a68"/><text x="150" y="24" fill="white" font-size="19" font-weight="bold" text-anchor="middle">project</text><path class="grid" d="M39 36V232M227 36V232"/>
+<path class="grid" d="M0 36H300"/><text x="19" y="55" font-size="13" text-anchor="middle" font-weight="bold" fill="#9b5400">PK</text><text x="47" y="55" font-size="15">project_id</text><text x="234" y="55" font-size="14" fill="#48596b">Long</text>
+<path class="grid" d="M0 64H300"/><text x="19" y="83" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72">FK</text><text x="47" y="83" font-size="15">folder_id</text><text x="234" y="83" font-size="14" fill="#48596b">Long</text>
+<path class="grid" d="M0 92H300"/><text x="19" y="111" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72">FK</text><text x="47" y="111" font-size="15">template_id</text><text x="234" y="111" font-size="14" fill="#48596b">Long</text>
+<path class="grid" d="M0 120H300"/><text x="19" y="139" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="139" font-size="15">title</text><text x="234" y="139" font-size="14" fill="#48596b">String</text>
+<path class="grid" d="M0 148H300"/><text x="19" y="167" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="167" font-size="15">file_type</text><text x="234" y="167" font-size="14" fill="#48596b">Enum</text>
+<path class="grid" d="M0 176H300"/><text x="19" y="195" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="195" font-size="15">thumbnail_object_key</text><text x="234" y="195" font-size="14" fill="#48596b">String</text>
+<path class="grid" d="M0 204H300"/><text x="19" y="223" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="223" font-size="13">cutout_image_object_key</text><text x="234" y="223" font-size="14" fill="#48596b">String</text>
+<rect width="300" height="232" fill="none" stroke="#294a68" stroke-width="1.6"/></g>
+<g transform="translate(430 900)"><rect width="300" height="120" fill="white"/><rect width="300" height="36" fill="#294a68"/><text x="150" y="24" fill="white" font-size="19" font-weight="bold" text-anchor="middle">images</text><path class="grid" d="M39 36V120M227 36V120"/>
+<path class="grid" d="M0 36H300"/><text x="19" y="55" font-size="13" text-anchor="middle" font-weight="bold" fill="#9b5400">PK</text><text x="47" y="55" font-size="15">image_id</text><text x="234" y="55" font-size="14" fill="#48596b">Long</text>
+<path class="grid" d="M0 64H300"/><text x="19" y="83" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72">FK</text><text x="47" y="83" font-size="15">project_id</text><text x="234" y="83" font-size="14" fill="#48596b">Long</text>
+<path class="grid" d="M0 92H300"/><text x="19" y="111" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="111" font-size="15">image_object_key</text><text x="234" y="111" font-size="14" fill="#48596b">String</text>
+<rect width="300" height="120" fill="none" stroke="#294a68" stroke-width="1.6"/></g>
+<g transform="translate(810 24)"><rect width="300" height="120" fill="white"/><rect width="300" height="36" fill="#294a68"/><text x="150" y="24" fill="white" font-size="19" font-weight="bold" text-anchor="middle">template_keyword</text><path class="grid" d="M39 36V120M227 36V120"/>
+<path class="grid" d="M0 36H300"/><text x="19" y="55" font-size="13" text-anchor="middle" font-weight="bold" fill="#9b5400">PK</text><text x="47" y="55" font-size="15">template_keyword_id</text><text x="234" y="55" font-size="14" fill="#48596b">Long</text>
+<path class="grid" d="M0 64H300"/><text x="19" y="83" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72">FK</text><text x="47" y="83" font-size="15">template_id</text><text x="234" y="83" font-size="14" fill="#48596b">Long</text>
+<path class="grid" d="M0 92H300"/><text x="19" y="111" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="111" font-size="15">keyword</text><text x="234" y="111" font-size="14" fill="#48596b">Enum</text>
+<rect width="300" height="120" fill="none" stroke="#294a68" stroke-width="1.6"/></g>
+<g transform="translate(810 250)"><rect width="300" height="120" fill="white"/><rect width="300" height="36" fill="#294a68"/><text x="150" y="24" fill="white" font-size="19" font-weight="bold" text-anchor="middle">templates</text><path class="grid" d="M39 36V120M227 36V120"/>
+<path class="grid" d="M0 36H300"/><text x="19" y="55" font-size="13" text-anchor="middle" font-weight="bold" fill="#9b5400">PK</text><text x="47" y="55" font-size="15">template_id</text><text x="234" y="55" font-size="14" fill="#48596b">Long</text>
+<path class="grid" d="M0 64H300"/><text x="19" y="83" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="83" font-size="15">category</text><text x="234" y="83" font-size="14" fill="#48596b">Enum</text>
+<path class="grid" d="M0 92H300"/><text x="19" y="111" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="111" font-size="15">image_object_key</text><text x="234" y="111" font-size="14" fill="#48596b">String</text>
+<rect width="300" height="120" fill="none" stroke="#294a68" stroke-width="1.6"/></g>
+<g transform="translate(810 570)"><rect width="300" height="176" fill="white"/><rect width="300" height="36" fill="#294a68"/><text x="150" y="24" fill="white" font-size="19" font-weight="bold" text-anchor="middle">chat_room</text><path class="grid" d="M39 36V176M227 36V176"/>
+<path class="grid" d="M0 36H300"/><text x="19" y="55" font-size="13" text-anchor="middle" font-weight="bold" fill="#9b5400">PK</text><text x="47" y="55" font-size="15">chat_room_id</text><text x="234" y="55" font-size="14" fill="#48596b">Long</text>
+<path class="grid" d="M0 64H300"/><text x="19" y="83" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72">FK</text><text x="47" y="83" font-size="15">project_id</text><text x="234" y="83" font-size="14" fill="#48596b">Long</text>
+<path class="grid" d="M0 92H300"/><text x="19" y="111" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="111" font-size="15">status</text><text x="234" y="111" font-size="14" fill="#48596b">Enum</text>
+<path class="grid" d="M0 120H300"/><text x="19" y="139" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="139" font-size="15">pending_concept_keys</text><text x="234" y="139" font-size="14" fill="#48596b">String</text>
+<path class="grid" d="M0 148H300"/><text x="19" y="167" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="167" font-size="15">pending_prompt</text><text x="234" y="167" font-size="14" fill="#48596b">String</text>
+<rect width="300" height="176" fill="none" stroke="#294a68" stroke-width="1.6"/></g>
+<g transform="translate(810 850)"><rect width="300" height="204" fill="white"/><rect width="300" height="36" fill="#294a68"/><text x="150" y="24" fill="white" font-size="19" font-weight="bold" text-anchor="middle">chat_message</text><path class="grid" d="M39 36V204M227 36V204"/>
+<path class="grid" d="M0 36H300"/><text x="19" y="55" font-size="13" text-anchor="middle" font-weight="bold" fill="#9b5400">PK</text><text x="47" y="55" font-size="15">chat_message_id</text><text x="234" y="55" font-size="14" fill="#48596b">Long</text>
+<path class="grid" d="M0 64H300"/><text x="19" y="83" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72">FK</text><text x="47" y="83" font-size="15">chat_room_id</text><text x="234" y="83" font-size="14" fill="#48596b">Long</text>
+<path class="grid" d="M0 92H300"/><text x="19" y="111" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="111" font-size="15">role</text><text x="234" y="111" font-size="14" fill="#48596b">Enum</text>
+<path class="grid" d="M0 120H300"/><text x="19" y="139" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="139" font-size="15">message_type</text><text x="234" y="139" font-size="14" fill="#48596b">Enum</text>
+<path class="grid" d="M0 148H300"/><text x="19" y="167" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="167" font-size="15">content</text><text x="234" y="167" font-size="14" fill="#48596b">String</text>
+<path class="grid" d="M0 176H300"/><text x="19" y="195" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="195" font-size="15">image_keys</text><text x="234" y="195" font-size="14" fill="#48596b">String</text>
+<rect width="300" height="204" fill="none" stroke="#294a68" stroke-width="1.6"/></g>
+<polyline class="edge" points="50,74 12,74 12,328 50,328"/>
+<g transform="translate(50 74) rotate(180)" class="edge"><path d="M8 -9V9"/><path d="M16 -9V9"/></g>
+<g transform="translate(50 328) rotate(180)" class="edge"><path d="M0 -8L15 0L0 8"/><circle cx="23" cy="0" r="6" fill="white"/></g>
+<polyline class="edge" points="430,300 390,300 390,356 350,356"/>
+<g transform="translate(430 300) rotate(180)" class="edge"><path d="M8 -9V9"/><path d="M16 -9V9"/></g>
+<g transform="translate(350 356) rotate(0)" class="edge"><path d="M0 -8L15 0L0 8"/><circle cx="23" cy="0" r="6" fill="white"/></g>
+<polyline class="edge" points="730,300 767,300 767,328 730,328"/>
+<g transform="translate(730 300) rotate(0)" class="edge"><path d="M8 -9V9"/><circle cx="23" cy="0" r="6" fill="white"/></g>
+<g transform="translate(730 328) rotate(0)" class="edge"><path d="M0 -8L15 0L0 8"/><circle cx="23" cy="0" r="6" fill="white"/></g>
+<polyline class="edge" points="480,454 480,500 383,500 383,568 350,568"/>
+<g transform="translate(480 454) rotate(90)" class="edge"><path d="M8 -9V9"/><path d="M16 -9V9"/></g>
+<g transform="translate(350 568) rotate(0)" class="edge"><path d="M0 -8L15 0L0 8"/><circle cx="23" cy="0" r="6" fill="white"/></g>
+<polyline class="edge" points="540,454 540,543 400,543 400,596 350,596"/>
+<g transform="translate(540 454) rotate(90)" class="edge"><path d="M8 -9V9"/><path d="M16 -9V9"/></g>
+<g transform="translate(350 596) rotate(0)" class="edge"><path d="M0 -8L15 0L0 8"/><circle cx="23" cy="0" r="6" fill="white"/></g>
+<polyline class="edge" points="620,454 620,570"/>
+<g transform="translate(620 454) rotate(90)" class="edge"><path d="M8 -9V9"/><path d="M16 -9V9"/></g>
+<g transform="translate(620 570) rotate(-90)" class="edge"><path d="M0 -8L15 0L0 8"/><circle cx="23" cy="0" r="6" fill="white"/></g>
+<polyline class="edge" points="960,370 960,512 680,512 680,570"/>
+<g transform="translate(960 370) rotate(90)" class="edge"><path d="M8 -9V9"/><circle cx="23" cy="0" r="6" fill="white"/></g>
+<g transform="translate(680 570) rotate(-90)" class="edge"><path d="M0 -8L15 0L0 8"/><circle cx="23" cy="0" r="6" fill="white"/></g>
+<polyline class="edge" points="1110,300 1148,300 1148,102 1110,102"/>
+<g transform="translate(1110 300) rotate(0)" class="edge"><path d="M8 -9V9"/><path d="M16 -9V9"/></g>
+<g transform="translate(1110 102) rotate(0)" class="edge"><path d="M0 -8L15 0L0 8"/><circle cx="23" cy="0" r="6" fill="white"/></g>
+<polyline class="edge" points="730,620 770,620 770,648 810,648"/>
+<g transform="translate(730 620) rotate(0)" class="edge"><path d="M8 -9V9"/><path d="M16 -9V9"/></g>
+<g transform="translate(810 648) rotate(180)" class="edge"><path d="M8 -9V9"/><circle cx="23" cy="0" r="6" fill="white"/></g>
+<polyline class="edge" points="580,802 580,900"/>
+<g transform="translate(580 802) rotate(90)" class="edge"><path d="M8 -9V9"/><path d="M16 -9V9"/></g>
+<g transform="translate(580 900) rotate(-90)" class="edge"><path d="M0 -8L15 0L0 8"/><circle cx="23" cy="0" r="6" fill="white"/></g>
+<polyline class="edge" points="1110,620 1148,620 1148,928 1110,928"/>
+<g transform="translate(1110 620) rotate(0)" class="edge"><path d="M8 -9V9"/><path d="M16 -9V9"/></g>
+<g transform="translate(1110 928) rotate(0)" class="edge"><path d="M0 -8L15 0L0 8"/><circle cx="23" cy="0" r="6" fill="white"/></g>
+<path d="M40 1102H1120" class="grid"/>
+<path class="edge" d="M50 1136h58"/><text x="120" y="1142" font-size="17">정확히 1개</text>
+<g transform="translate(50 1136) rotate(0)" class="edge"><path d="M8 -9V9"/><path d="M16 -9V9"/></g>
+<path class="edge" d="M280 1136h58"/><text x="350" y="1142" font-size="17">0개 또는 1개</text>
+<g transform="translate(280 1136) rotate(0)" class="edge"><path d="M8 -9V9"/><circle cx="23" cy="0" r="6" fill="white"/></g>
+<path class="edge" d="M510 1136h58"/><text x="580" y="1142" font-size="17">0개 이상</text>
+<g transform="translate(510 1136) rotate(0)" class="edge"><path d="M0 -8L15 0L0 8"/><circle cx="23" cy="0" r="6" fill="white"/></g>
+<text x="1110" y="1142" font-size="16" text-anchor="end">PK 기본 키　 FK 외래 키　 UK 유일 키</text></svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="788" viewBox="0 0 680 788" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif" font-size="21" fill="#183451" text-anchor="middle">
+<title>시안 생성 요청의 응답 시점과 장애 복구 지점</title>
+<defs><marker id="end" orient="auto" markerWidth="7" markerHeight="7" refX="6" refY="3"><path d="M0 0L6 3L0 6Z" fill="#526981"/></marker></defs>
+<rect width="680" height="788" fill="#f5f8fc"/><text x="340" y="43" font-weight="bold" font-size="25">현재 · 생성이 끝나야 응답한다</text><rect x="24" y="70" width="632" height="56" rx="9" stroke="#99afc2" fill="#e0ecfa"/><text x="340" y="106">채팅 요청 → 권한 확인 → 시안 4개 제출</text>
+<rect x="24" y="170" width="146" height="56" rx="9" stroke="#99afc2" fill="#fff"/><text x="97" y="206">시안 1</text>
+<path fill="none" stroke="#526981" stroke-width="2" marker-end="url(#end)" d="M97 126V168"/>
+<path fill="none" stroke="#526981" stroke-width="2" marker-end="url(#end)" d="M97 226V267"/>
+<rect x="186" y="170" width="146" height="56" rx="9" stroke="#99afc2" fill="#fff"/><text x="259" y="206">시안 2</text>
+<path fill="none" stroke="#526981" stroke-width="2" marker-end="url(#end)" d="M259 126V168"/>
+<path fill="none" stroke="#526981" stroke-width="2" marker-end="url(#end)" d="M259 226V267"/>
+<rect x="348" y="170" width="146" height="56" rx="9" stroke="#99afc2" fill="#fff"/><text x="421" y="206">시안 3</text>
+<path fill="none" stroke="#526981" stroke-width="2" marker-end="url(#end)" d="M421 126V168"/>
+<path fill="none" stroke="#526981" stroke-width="2" marker-end="url(#end)" d="M421 226V267"/>
+<rect x="510" y="170" width="146" height="56" rx="9" stroke="#99afc2" fill="#fff"/><text x="583" y="206">시안 4</text>
+<path fill="none" stroke="#526981" stroke-width="2" marker-end="url(#end)" d="M583 126V168"/>
+<path fill="none" stroke="#526981" stroke-width="2" marker-end="url(#end)" d="M583 226V267"/>
+<rect x="24" y="269" width="632" height="56" rx="9" stroke="#99afc2" fill="#fff"/><text x="340" y="305">결과 대기 → S3 순차 업로드 → 메시지와 방 상태 저장</text>
+<path fill="none" stroke="#526981" stroke-width="2" marker-end="url(#end)" d="M340 325V358"/>
+<rect x="170" y="360" width="340" height="56" rx="9" stroke="#99afc2" fill="#e0ecfa"/><text x="340" y="396">시안 목록 응답</text>
+<text x="340" y="474" font-weight="bold" font-size="25" fill="#04675d">개선안 · 접수 기록을 먼저 커밋한다</text><rect x="24" y="501" width="348" height="56" rx="9" stroke="#99afc2" fill="#d5f3e9"/><text x="198" y="537">작업 저장 · QUEUED</text>
+<rect x="422" y="501" width="234" height="56" rx="9" stroke="#99afc2" fill="#d5f3e9"/><text x="539" y="537">202 + 작업 ID</text>
+<path fill="none" stroke="#526981" stroke-width="2" marker-end="url(#end)" d="M372 529H420"/>
+<path fill="none" stroke="#526981" stroke-width="2" marker-end="url(#end)" d="M198 557V599"/>
+<rect x="24" y="601" width="348" height="56" rx="9" stroke="#99afc2" fill="#fff"/><text x="198" y="637">워커가 선점 · RUNNING</text>
+<rect x="422" y="601" width="234" height="56" rx="9" stroke="#99afc2" fill="#fff"/><text x="539" y="637">상태 조회</text>
+<path fill="none" stroke="#526981" stroke-width="2" marker-end="url(#end)" d="M539 557V599"/>
+<path fill="none" stroke="#526981" stroke-width="2" marker-end="url(#end)" d="M198 657V696"/>
+<rect x="24" y="698" width="348" height="56" rx="9" stroke="#99afc2" fill="#d5f3e9"/><text x="198" y="734">생성·업로드 후 결과 확정</text>
+<rect x="422" y="698" width="234" height="56" rx="9" stroke="#99afc2" fill="#d5f3e9"/><text x="539" y="734">DB의 작업 상태</text>
+<path fill="none" stroke="#526981" stroke-width="2" marker-end="url(#end)" d="M372 726H420"/>
+<path fill="none" stroke="#526981" stroke-width="2" marker-end="url(#end)" d="M539 657V696"/>
+</svg>

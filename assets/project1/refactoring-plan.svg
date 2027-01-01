@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="620" height="990" viewBox="0 0 620 990" font-family="Malgun Gothic, Apple SD Gothic Neo, sans-serif" fill="#163553">
+<title>StudioXBE 리팩토링 순서와 단계별 완료 기준</title>
+<rect width="620" height="990" fill="#f4f7fa"/>
+<text x="28" y="45" font-size="27" font-weight="bold">StudioXBE 리팩토링 계획</text>
+<text x="29" y="80" font-size="19">11절의 검증 기준은 매 단계에 적용한다.</text>
+<g transform="translate(0 109)">
+<path d="M52 60V179m-8 -10 8 10 8 -10" fill="none" stroke="#8296a9" stroke-width="3"/>
+<circle cx="52" cy="33" r="26" fill="#254e77"/>
+<text x="52" y="41" text-anchor="middle" fill="white" font-size="24" font-weight="bold">1</text>
+<rect x="98" y="0" width="502" height="154" rx="13" fill="white" stroke="#254e77" />
+<text x="118" y="38" font-size="24" font-weight="bold" fill="#254e77">폴더 권한</text>
+<text x="579" y="37" text-anchor="end" font-size="18" fill="#526879">2절</text>
+<text x="118" y="79" font-size="21">이동 전후의 접근 권한을 비교한다.</text>
+<path d="M119 97H578" stroke="#dce4eb"/>
+<text x="118" y="131" font-size="19" fill="#254e77" font-weight="bold">독립 폴더의 공유 범위 유지</text>
+</g>
+<g transform="translate(0 284)">
+<path d="M52 60V179m-8 -10 8 10 8 -10" fill="none" stroke="#8296a9" stroke-width="3"/>
+<circle cx="52" cy="33" r="26" fill="#254e77"/>
+<text x="52" y="41" text-anchor="middle" fill="white" font-size="24" font-weight="bold">2</text>
+<rect x="98" y="0" width="502" height="154" rx="13" fill="white" stroke="#254e77" />
+<text x="118" y="38" font-size="24" font-weight="bold" fill="#254e77">결제와 정기 청구</text>
+<text x="579" y="37" text-anchor="end" font-size="18" fill="#526879">3–5절</text>
+<text x="118" y="79" font-size="21">주문과 청구 회차에 유일 키를 둔다.</text>
+<path d="M119 97H578" stroke="#dce4eb"/>
+<text x="118" y="131" font-size="19" fill="#254e77" font-weight="bold">재시도해도 주문당 한 번만 지급</text>
+</g>
+<g transform="translate(0 459)">
+<path d="M52 60V179m-8 -10 8 10 8 -10" fill="none" stroke="#8296a9" stroke-width="3"/>
+<circle cx="52" cy="33" r="26" fill="#08665d"/>
+<text x="52" y="41" text-anchor="middle" fill="white" font-size="24" font-weight="bold">3</text>
+<rect x="98" y="0" width="502" height="154" rx="13" fill="white" stroke="#08665d" />
+<text x="118" y="38" font-size="24" font-weight="bold" fill="#08665d">폴더와 파일 삭제</text>
+<text x="579" y="37" text-anchor="end" font-size="18" fill="#526879">6절</text>
+<text x="118" y="79" font-size="21">DB에 파일 삭제 작업을 함께 기록한다.</text>
+<path d="M119 97H578" stroke="#dce4eb"/>
+<text x="118" y="131" font-size="19" fill="#08665d" font-weight="bold">실패한 작업만 재시도하고 공유 파일 보존</text>
+</g>
+<g transform="translate(0 634)">
+<path d="M52 60V179m-8 -10 8 10 8 -10" fill="none" stroke="#8296a9" stroke-width="3"/>
+<circle cx="52" cy="33" r="26" fill="#08665d"/>
+<text x="52" y="41" text-anchor="middle" fill="white" font-size="24" font-weight="bold">4</text>
+<rect x="98" y="0" width="502" height="154" rx="13" fill="white" stroke="#08665d" />
+<text x="118" y="38" font-size="24" font-weight="bold" fill="#08665d">채팅과 시안 생성</text>
+<text x="579" y="37" text-anchor="end" font-size="18" fill="#526879">7–8절</text>
+<text x="118" y="79" font-size="21">시안 순번을 저장하고 작업을 선점한다.</text>
+<path d="M119 97H578" stroke="#dce4eb"/>
+<text x="118" y="131" font-size="19" fill="#08665d" font-weight="bold">같은 시안을 동시에 선택해도 결과는 한 건</text>
+</g>
+<g transform="translate(0 809)">
+
+<circle cx="52" cy="33" r="26" fill="#74511b"/>
+<text x="52" y="41" text-anchor="middle" fill="white" font-size="24" font-weight="bold">5</text>
+<rect x="98" y="0" width="502" height="154" rx="13" fill="white" stroke="#74511b" stroke-dasharray="6 5"/>
+<text x="118" y="38" font-size="24" font-weight="bold" fill="#74511b">조회와 이벤트 처리 · 필요할 때</text>
+<text x="579" y="37" text-anchor="end" font-size="18" fill="#526879">9–10절</text>
+<text x="118" y="79" font-size="21">실행 계획과 재처리 수요를 확인한다.</text>
+<path d="M119 97H578" stroke="#dce4eb"/>
+<text x="118" y="131" font-size="19" fill="#74511b" font-weight="bold">측정한 병목과 필요한 재처리 범위에 맞춰 확장</text>
+</g>
+</svg>

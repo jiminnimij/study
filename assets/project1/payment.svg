@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 856" width="1160" height="856" font-family="Arial, Malgun Gothic, sans-serif" fill="#20334a">
+<title>StudioXBE 구독과 결제 ERD</title>
+<rect width="100%" height="100%" fill="#fff"/>
+<style>.edge{fill:none;stroke:#39495a;stroke-width:1.8;stroke-linejoin:round}.grid{stroke:#afbac6;stroke-width:1;fill:none}</style>
+<g transform="translate(50 36)"><rect width="300" height="176" fill="white"/><rect width="300" height="36" fill="#294a68"/><text x="150" y="24" fill="white" font-size="19" font-weight="bold" text-anchor="middle">billing_keys</text><path class="grid" d="M39 36V176M227 36V176"/>
+<path class="grid" d="M0 36H300"/><text x="19" y="55" font-size="13" text-anchor="middle" font-weight="bold" fill="#9b5400">PK</text><text x="47" y="55" font-size="15">billing_key_id</text><text x="234" y="55" font-size="14" fill="#48596b">Long</text>
+<path class="grid" d="M0 64H300"/><text x="19" y="83" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72">FK</text><text x="47" y="83" font-size="15">user_id</text><text x="234" y="83" font-size="14" fill="#48596b">Long</text>
+<path class="grid" d="M0 92H300"/><text x="19" y="111" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72">UK</text><text x="47" y="111" font-size="15">billingKey</text><text x="234" y="111" font-size="14" fill="#48596b">String</text>
+<path class="grid" d="M0 120H300"/><text x="19" y="139" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="139" font-size="15">method</text><text x="234" y="139" font-size="14" fill="#48596b">String</text>
+<path class="grid" d="M0 148H300"/><text x="19" y="167" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="167" font-size="15">isActive</text><text x="234" y="167" font-size="14" fill="#48596b">boolean</text>
+<rect width="300" height="176" fill="none" stroke="#294a68" stroke-width="1.6"/></g>
+<g transform="translate(50 362)"><rect width="300" height="316" fill="white"/><rect width="300" height="36" fill="#294a68"/><text x="150" y="24" fill="white" font-size="19" font-weight="bold" text-anchor="middle">subscriptions</text><path class="grid" d="M39 36V316M227 36V316"/>
+<path class="grid" d="M0 36H300"/><text x="19" y="55" font-size="13" text-anchor="middle" font-weight="bold" fill="#9b5400">PK</text><text x="47" y="55" font-size="15">subscription_id</text><text x="234" y="55" font-size="14" fill="#48596b">Long</text>
+<path class="grid" d="M0 64H300"/><text x="19" y="83" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72">FK</text><text x="47" y="83" font-size="15">user_id</text><text x="234" y="83" font-size="14" fill="#48596b">Long</text>
+<path class="grid" d="M0 92H300"/><text x="19" y="111" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72">FK</text><text x="47" y="111" font-size="15">billing_key_id</text><text x="234" y="111" font-size="14" fill="#48596b">Long</text>
+<path class="grid" d="M0 120H300"/><text x="19" y="139" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="139" font-size="15">plan</text><text x="234" y="139" font-size="14" fill="#48596b">Enum</text>
+<path class="grid" d="M0 148H300"/><text x="19" y="167" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="167" font-size="15">status</text><text x="234" y="167" font-size="14" fill="#48596b">Enum</text>
+<path class="grid" d="M0 176H300"/><text x="19" y="195" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="195" font-size="15">currentPeriodStart</text><text x="231" y="195" font-size="12" fill="#48596b">DateTime</text>
+<path class="grid" d="M0 204H300"/><text x="19" y="223" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="223" font-size="15">currentPeriodEnd</text><text x="231" y="223" font-size="12" fill="#48596b">DateTime</text>
+<path class="grid" d="M0 232H300"/><text x="19" y="251" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="251" font-size="15">nextBillingAt</text><text x="231" y="251" font-size="12" fill="#48596b">DateTime</text>
+<path class="grid" d="M0 260H300"/><text x="19" y="279" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="279" font-size="15">nextBillingRetryAt</text><text x="231" y="279" font-size="12" fill="#48596b">DateTime</text>
+<path class="grid" d="M0 288H300"/><text x="19" y="307" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="307" font-size="15">cancelAtPeriodEnd</text><text x="234" y="307" font-size="14" fill="#48596b">boolean</text>
+<rect width="300" height="316" fill="none" stroke="#294a68" stroke-width="1.6"/></g>
+<g transform="translate(430 36)"><rect width="300" height="148" fill="white"/><rect width="300" height="36" fill="#294a68"/><text x="150" y="24" fill="white" font-size="19" font-weight="bold" text-anchor="middle">users</text><path class="grid" d="M39 36V148M227 36V148"/>
+<path class="grid" d="M0 36H300"/><text x="19" y="55" font-size="13" text-anchor="middle" font-weight="bold" fill="#9b5400">PK</text><text x="47" y="55" font-size="15">user_id</text><text x="234" y="55" font-size="14" fill="#48596b">Long</text>
+<path class="grid" d="M0 64H300"/><text x="19" y="83" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72">UK</text><text x="47" y="83" font-size="15">email</text><text x="234" y="83" font-size="14" fill="#48596b">String</text>
+<path class="grid" d="M0 92H300"/><text x="19" y="111" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="111" font-size="15">customer_key</text><text x="234" y="111" font-size="14" fill="#48596b">String</text>
+<path class="grid" d="M0 120H300"/><text x="19" y="139" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="139" font-size="15">username</text><text x="234" y="139" font-size="14" fill="#48596b">String</text>
+<rect width="300" height="148" fill="none" stroke="#294a68" stroke-width="1.6"/></g>
+<g transform="translate(430 362)"><rect width="300" height="316" fill="white"/><rect width="300" height="36" fill="#294a68"/><text x="150" y="24" fill="white" font-size="19" font-weight="bold" text-anchor="middle">PaymentHistory</text><path class="grid" d="M39 36V316M227 36V316"/>
+<path class="grid" d="M0 36H300"/><text x="19" y="55" font-size="13" text-anchor="middle" font-weight="bold" fill="#9b5400">PK</text><text x="47" y="55" font-size="15">payment_history_id</text><text x="234" y="55" font-size="14" fill="#48596b">Long</text>
+<path class="grid" d="M0 64H300"/><text x="19" y="83" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72">FK</text><text x="47" y="83" font-size="15">user_id</text><text x="234" y="83" font-size="14" fill="#48596b">Long</text>
+<path class="grid" d="M0 92H300"/><text x="19" y="111" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="111" font-size="15">orderId</text><text x="234" y="111" font-size="14" fill="#48596b">String</text>
+<path class="grid" d="M0 120H300"/><text x="19" y="139" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="139" font-size="15">paymentKey</text><text x="234" y="139" font-size="14" fill="#48596b">String</text>
+<path class="grid" d="M0 148H300"/><text x="19" y="167" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="167" font-size="15">amount</text><text x="234" y="167" font-size="14" fill="#48596b">long</text>
+<path class="grid" d="M0 176H300"/><text x="19" y="195" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="195" font-size="15">method</text><text x="234" y="195" font-size="14" fill="#48596b">String</text>
+<path class="grid" d="M0 204H300"/><text x="19" y="223" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="223" font-size="15">status</text><text x="234" y="223" font-size="14" fill="#48596b">Enum</text>
+<path class="grid" d="M0 232H300"/><text x="19" y="251" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="251" font-size="15">requestedAt</text><text x="234" y="251" font-size="14" fill="#48596b">String</text>
+<path class="grid" d="M0 260H300"/><text x="19" y="279" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="279" font-size="15">approvedAt</text><text x="234" y="279" font-size="14" fill="#48596b">String</text>
+<path class="grid" d="M0 288H300"/><text x="19" y="307" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="307" font-size="15">paidAt</text><text x="231" y="307" font-size="12" fill="#48596b">DateTime</text>
+<rect width="300" height="316" fill="none" stroke="#294a68" stroke-width="1.6"/></g>
+<g transform="translate(810 36)"><rect width="300" height="232" fill="white"/><rect width="300" height="36" fill="#294a68"/><text x="150" y="24" fill="white" font-size="19" font-weight="bold" text-anchor="middle">user_plans</text><path class="grid" d="M39 36V232M227 36V232"/>
+<path class="grid" d="M0 36H300"/><text x="19" y="55" font-size="13" text-anchor="middle" font-weight="bold" fill="#9b5400">PK</text><text x="47" y="55" font-size="15">user_plan_id</text><text x="234" y="55" font-size="14" fill="#48596b">Long</text>
+<path class="grid" d="M0 64H300"/><text x="19" y="83" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72">FK</text><text x="47" y="83" font-size="15">user_id</text><text x="234" y="83" font-size="14" fill="#48596b">Long</text>
+<path class="grid" d="M0 92H300"/><text x="19" y="111" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="111" font-size="15">plan</text><text x="234" y="111" font-size="14" fill="#48596b">Enum</text>
+<path class="grid" d="M0 120H300"/><text x="19" y="139" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="139" font-size="15">credit</text><text x="234" y="139" font-size="14" fill="#48596b">int</text>
+<path class="grid" d="M0 148H300"/><text x="19" y="167" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="167" font-size="15">storage</text><text x="234" y="167" font-size="14" fill="#48596b">long</text>
+<path class="grid" d="M0 176H300"/><text x="19" y="195" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="195" font-size="15">reference</text><text x="234" y="195" font-size="14" fill="#48596b">int</text>
+<path class="grid" d="M0 204H300"/><text x="19" y="223" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="223" font-size="15">team_size</text><text x="234" y="223" font-size="14" fill="#48596b">int</text>
+<rect width="300" height="232" fill="none" stroke="#294a68" stroke-width="1.6"/></g>
+<g transform="translate(810 362)"><rect width="300" height="204" fill="white"/><rect width="300" height="36" fill="#294a68"/><text x="150" y="24" fill="white" font-size="19" font-weight="bold" text-anchor="middle">extra_credits</text><path class="grid" d="M39 36V204M227 36V204"/>
+<path class="grid" d="M0 36H300"/><text x="19" y="55" font-size="13" text-anchor="middle" font-weight="bold" fill="#9b5400">PK</text><text x="47" y="55" font-size="15">user_plan_id</text><text x="234" y="55" font-size="14" fill="#48596b">Long</text>
+<path class="grid" d="M0 64H300"/><text x="19" y="83" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72">FK</text><text x="47" y="83" font-size="15">user_id</text><text x="234" y="83" font-size="14" fill="#48596b">Long</text>
+<path class="grid" d="M0 92H300"/><text x="19" y="111" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="111" font-size="15">credit</text><text x="234" y="111" font-size="14" fill="#48596b">Enum</text>
+<path class="grid" d="M0 120H300"/><text x="19" y="139" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="139" font-size="15">creditAmount</text><text x="234" y="139" font-size="14" fill="#48596b">int</text>
+<path class="grid" d="M0 148H300"/><text x="19" y="167" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="167" font-size="15">currentPeriodStart</text><text x="231" y="167" font-size="12" fill="#48596b">DateTime</text>
+<path class="grid" d="M0 176H300"/><text x="19" y="195" font-size="13" text-anchor="middle" font-weight="bold" fill="#006c72"></text><text x="47" y="195" font-size="15">currentPeriodEnd</text><text x="231" y="195" font-size="12" fill="#48596b">DateTime</text>
+<rect width="300" height="204" fill="none" stroke="#294a68" stroke-width="1.6"/></g>
+<polyline class="edge" points="430,86 390,86 390,114 350,114"/>
+<g transform="translate(430 86) rotate(180)" class="edge"><path d="M8 -9V9"/><path d="M16 -9V9"/></g>
+<g transform="translate(350 114) rotate(0)" class="edge"><path d="M0 -8L15 0L0 8"/><circle cx="23" cy="0" r="6" fill="white"/></g>
+<polyline class="edge" points="730,86 770,86 770,114 810,114"/>
+<g transform="translate(730 86) rotate(0)" class="edge"><path d="M8 -9V9"/><path d="M16 -9V9"/></g>
+<g transform="translate(810 114) rotate(180)" class="edge"><path d="M8 -9V9"/><circle cx="23" cy="0" r="6" fill="white"/></g>
+<polyline class="edge" points="480,184 480,274 390,274 390,440 350,440"/>
+<g transform="translate(480 184) rotate(90)" class="edge"><path d="M8 -9V9"/><path d="M16 -9V9"/></g>
+<g transform="translate(350 440) rotate(0)" class="edge"><path d="M0 -8L15 0L0 8"/><circle cx="23" cy="0" r="6" fill="white"/></g>
+<polyline class="edge" points="50,86 12,86 12,468 50,468"/>
+<g transform="translate(50 86) rotate(180)" class="edge"><path d="M8 -9V9"/><circle cx="23" cy="0" r="6" fill="white"/></g>
+<g transform="translate(50 468) rotate(180)" class="edge"><path d="M0 -8L15 0L0 8"/><circle cx="23" cy="0" r="6" fill="white"/></g>
+<polyline class="edge" points="580,184 580,362"/>
+<g transform="translate(580 184) rotate(90)" class="edge"><path d="M8 -9V9"/><circle cx="23" cy="0" r="6" fill="white"/></g>
+<g transform="translate(580 362) rotate(-90)" class="edge"><path d="M0 -8L15 0L0 8"/><circle cx="23" cy="0" r="6" fill="white"/></g>
+<polyline class="edge" points="680,184 680,274 770,274 770,440 810,440"/>
+<g transform="translate(680 184) rotate(90)" class="edge"><path d="M8 -9V9"/><path d="M16 -9V9"/></g>
+<g transform="translate(810 440) rotate(180)" class="edge"><path d="M0 -8L15 0L0 8"/><circle cx="23" cy="0" r="6" fill="white"/></g>
+<path d="M40 788H1120" class="grid"/>
+<path class="edge" d="M50 822h58"/><text x="120" y="828" font-size="17">정확히 1개</text>
+<g transform="translate(50 822) rotate(0)" class="edge"><path d="M8 -9V9"/><path d="M16 -9V9"/></g>
+<path class="edge" d="M280 822h58"/><text x="350" y="828" font-size="17">0개 또는 1개</text>
+<g transform="translate(280 822) rotate(0)" class="edge"><path d="M8 -9V9"/><circle cx="23" cy="0" r="6" fill="white"/></g>
+<path class="edge" d="M510 822h58"/><text x="580" y="828" font-size="17">0개 이상</text>
+<g transform="translate(510 822) rotate(0)" class="edge"><path d="M0 -8L15 0L0 8"/><circle cx="23" cy="0" r="6" fill="white"/></g>
+<text x="1110" y="828" font-size="16" text-anchor="end">PK 기본 키　 FK 외래 키　 UK 유일 키</text></svg>

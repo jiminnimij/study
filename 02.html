@@ -1,0 +1,354 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>데이터 모델과 질의 언어</title><style>body{font-family:"Malgun Gothic",system-ui,sans-serif;color:#233142;background:#f8fafc;margin:0;line-height:1.85}article{max-width:760px;margin:auto;padding:40px 24px 72px;background:white}h1{font-size:clamp(1.8rem,5vw,2.6rem);line-height:1.4;letter-spacing:-.04em}h2{border-top:1px solid #dbe3eb;padding-top:28px;margin-top:48px;color:#153a55}h3{margin-top:30px}img{display:block;width:100%;height:auto;margin:24px auto}a{color:#14648c;overflow-wrap:anywhere}aside{background:#eef6ff;border-left:4px solid #4c8bb8;padding:12px 20px;margin:24px 0}table{display:block;overflow-x:auto;border-collapse:collapse;width:100%}th,td{border:1px solid #d6e0e8;padding:10px;text-align:left;min-width:90px}th{background:#eef4f8}pre{overflow-x:auto;background:#edf2f7;border-radius:8px;padding:16px;line-height:1.55}code{background:#edf2f7;padding:2px 4px;border-radius:3px;font-family:Consolas,monospace}pre code{padding:0}</style></head><body><article><h1>데이터 모델과 질의 언어</h1>
+<p>데이터 모델은 애플리케이션이 데이터를 어떤 형태로 표현하고 관계를 어떻게 다룰지 결정하는 기반이다. 같은 데이터를 저장하더라도 모델에 따라 질의 방식과 코드의 복잡도가 달라진다. 관계형 모델부터 문서 모델, 그래프 모델까지 살펴보면서 각각 어떤 상황에서 적합한지 생각해 보자.</p>
+<h2>관계형 모델과 문서 모델</h2>
+<p>관계형 모델은 데이터를 관계(relation)로 표현하며, 각 관계는 순서가 보장되지 않는 튜플(tuple)의 집합이다. SQL은 이러한 관계형 데이터베이스에서 널리 사용하는 질의 언어다. 실제 SQL 테이블에서는 제약 조건이나 질의에 따라 중복 행이 존재할 수도 있다.</p>
+<h3>관계형 모델</h3>
+<p>관계형 데이터베이스는 주문, 결제, 재고 관리처럼 비즈니스 데이터를 처리하는 데 널리 쓰인다. 트랜잭션 처리뿐 아니라 여러 데이터를 모아 분석하는 일괄 처리에도 활용된다. 개발자는 SQL이라는 인터페이스로 원하는 데이터를 요청하고, 데이터베이스 엔진은 저장 방식과 접근 경로를 결정한다.</p>
+<h3>NoSQL</h3>
+<p>NoSQL은 다양한 비관계형 데이터 저장소를 포괄하는 용어다. 이러한 시스템이 등장한 배경에는 다음과 같은 요구가 있었다.</p>
+<ul>
+<li>대규모 데이터와 높은 쓰기 처리량을 여러 장비에서 처리하고 싶은 요구.</li>
+<li>오픈소스 제품에 대한 선호도 증가.</li>
+<li>특정 데이터 구조나 접근 패턴에 특화된 질의 기능.</li>
+<li>데이터 구조를 유연하게 변경하고 싶은 요구.</li>
+</ul>
+<p>확장성이나 성능은 모델 이름만으로 결정되지 않는다. 관계형 데이터베이스도 분산 환경에서 확장할 수 있고, NoSQL도 데이터 분배 방식과 질의 패턴에 따라 병목이 생길 수 있다.</p>
+<p>한 애플리케이션에서 주문은 관계형 DB, 검색은 검색 엔진, 캐시는 키-값 저장소를 사용하는 식으로 목적에 맞는 저장소를 조합하는 것을 <strong>다중 저장소 지속성(polyglot persistence)</strong>이라고 한다. 저장소마다 운영 비용과 데이터 동기화 문제가 추가된다는 점도 고려해야 한다.</p>
+<h3>객체 관계형 불일치</h3>
+<p>객체 지향 프로그래밍에서는 객체 안에 다른 객체나 배열을 포함할 수 있다. 관계형 DB에서는 이를 여러 테이블과 외래 키로 표현하는 경우가 많다. 이러한 구조적 차이를 객체 관계형 임피던스 불일치(object-relational impedance mismatch)라고 한다.</p>
+<p>Active Record 방식이나 Hibernate 같은 ORM(Object-Relational Mapping)을 사용하면 객체와 테이블 사이의 변환 코드를 줄일 수 있다. 다만 연관 객체를 읽을 때 추가 질의가 발생하는 등 두 모델의 차이는 여전히 고려해야 한다.</p>
+<p>이력서처럼 이름, 직장 경력, 학력을 함께 읽는 경우에는 JSON 문서로 표현하기 좋다.</p>
+<pre><code class="language-json">
+{
+  &quot;id&quot;: 1,
+  &quot;name&quot;: &quot;민지&quot;,
+  &quot;jobs&quot;: [
+    {&quot;company&quot;: &quot;예시회사&quot;, &quot;title&quot;: &quot;개발자&quot;}
+  ],
+  &quot;education&quot;: [
+    {&quot;school&quot;: &quot;예시대학교&quot;, &quot;degree&quot;: &quot;학사&quot;}
+  ]
+}
+</code></pre>
+<p><img alt="이력서를 관계형 DB에서는 사용자, 경력, 학력 테이블로 분리하고 문서 모델에서는 하나의 문서에 중첩하여 저장하는 예시" src="./assets/02/relational-document.svg"></p>
+<p>MongoDB, RethinkDB, CouchDB 등은 이러한 문서 구조를 다룬다. MongoDB의 실제 저장 표현은 BSON이며 JSON과 유사하게 데이터를 표현할 수 있다. 이력서 전체를 조회하는 경우 중첩 문서 한 건을 읽는 방식으로 관련 정보에 접근할 수 있다.</p>
+<aside>
+<p>👩‍💻 <strong>함께 알아두면 좋은 내용 · 임베딩과 참조</strong></p>
+<p>항상 함께 읽고 수명 주기가 같은 데이터는 문서 안에 포함하기 좋다. 여러 사용자가 공유하고 자주 변경하는 데이터라면 별도 문서에 저장하고 ID로 참조하는 방식이 유리할 수 있다. <a href="https://www.mongodb.com/docs/manual/data-modeling/best-practices/">MongoDB 데이터 모델링 지침</a></p>
+</aside>
+<h3>다대일과 다대다 관계</h3>
+<p>데이터 모델을 선택할 때는 객체 사이의 관계와 변경 빈도를 함께 고려해야 한다.</p>
+<h4>다대일 관계</h4>
+<p>여러 사용자가 같은 회사에 재직하는 상황을 생각해 보자. 회사 이름을 각 사용자에게 중복 저장하면 이름이 바뀔 때 모든 사본을 수정해야 한다. 회사에 고유 ID를 부여하고 사용자에게 회사 ID를 저장하면 회사 정보를 한 곳에서 관리할 수 있다.</p>
+<p>관계형 모델에서는 외래 키를 사용하고 JOIN으로 관련 행을 읽는다. 문서 모델에서는 회사 ID를 참조하거나, 읽기 성능을 위해 회사 이름을 함께 저장할 수 있다. 후자를 선택하면 변경 시 중복된 이름을 갱신하는 작업이 필요하다.</p>
+<p>의미 없는 식별자(surrogate key)를 사용하면 표시 이름이나 이메일처럼 바뀔 수 있는 속성을 ID와 분리할 수 있다.</p>
+<h4>다대다 관계</h4>
+<p>사용자 한 명이 여러 프로젝트에 참여하고, 프로젝트 하나에 여러 사용자가 참여하는 경우다. 관계형 모델에서는 사용자와 프로젝트 사이에 참여 테이블을 두어 관계를 표현할 수 있다. 문서 모델에서는 ID 배열이나 별도 참여 컬렉션을 사용할 수 있다. 관계 자체에 역할, 참여 날짜 등 속성이 생기면 별도의 관계 레코드가 관리하기 편하다.</p>
+<p><img alt="여러 사용자와 여러 프로젝트가 참여 테이블을 통해 연결되는 다대다 관계" src="./assets/02/many-to-many.svg"></p>
+<aside>
+<p>👩‍💻 <strong>MongoDB의 참조 조회와 조인 지원</strong> · 2026-12-30 확인</p>
+<p>MongoDB에서는 집계 단계인 <code>$lookup</code>을 통해 다른 컬렉션의 문서를 결합할 수 있다. 5.1부터 샤딩된 컬렉션도 <code>$lookup</code>에 사용할 수 있다. 따라서 조인이 필요한 상황에서 애플리케이션이 반드시 여러 질의를 수행해야 하는 것은 아니다. <a href="https://www.mongodb.com/docs/manual/reference/operator/aggregation/lookup/">MongoDB $lookup 공식 문서</a></p>
+</aside>
+<h3>문서 데이터베이스의 역사</h3>
+<p>1960년대 IBM IMS(Information Management System)는 계층형 데이터베이스의 대표적인 초기 사례다. 계층 모델은 부모와 자식으로 구성된 트리 형태로 데이터를 표현한다. 현대 문서 데이터베이스의 중첩 구조와 닮은 점이 있다.</p>
+<p>트리에서는 각 자식의 부모가 하나이므로 여러 부모를 공유하는 다대다 관계를 표현하기 어렵다. 이러한 제약을 다루는 접근으로 네트워크 모델과 관계형 모델이 등장했다.</p>
+<h3>네트워크 모델(코다실 모델)</h3>
+<p>네트워크 모델(CODASYL)은 레코드가 여러 집합 관계에 참여할 수 있도록 하여 계층 모델보다 복잡한 연결을 표현한다. 애플리케이션 코드에서 원하는 레코드까지의 접근 경로를 따라가며 데이터를 읽는 탐색형 접근 방식이 특징이다.</p>
+<p>예를 들어 사용자에서 소속 부서로, 다시 부서의 프로젝트로 이동하려면 코드가 해당 관계를 탐색해야 한다. 여러 경로로 같은 레코드에 접근할 수 있으므로 경로 선택과 순회 로직의 복잡도가 높아질 수 있다.</p>
+<h3>관계형 모델의 접근 경로</h3>
+<p>관계형 모델에서는 데이터를 테이블에 저장하고 개발자가 필요한 데이터를 SQL의 조건으로 표현한다. 질의 최적화기는 테이블을 읽는 순서, 조인 알고리즘, 인덱스 사용 여부 등을 비용 추정에 따라 결정한다.</p>
+<p>새로운 질의 패턴에 맞는 인덱스를 만들면 기존 SQL을 수정하지 않고도 성능을 개선할 수 있다. 다만 인덱스가 쓰기 비용과 저장 공간을 늘리며, 최적화기의 선택도 통계와 데이터 분포에 영향을 받으므로 실행 계획을 확인하는 것이 중요하다.</p>
+<h3>문서 데이터베이스와의 비교</h3>
+<p>문서 DB는 상위 문서 내부에 하위 레코드를 중첩할 수 있다는 점에서 계층 모델과 유사하다. 반면 별도 문서로 분리하고 고유 식별자로 참조하는 경우에는 관계형 DB의 외래 키 방식과 비슷해진다. 참조 무결성 강제 여부와 조인 기능은 제품별로 다르다.</p>
+<h3>관계형 데이터베이스와 문서 데이터베이스</h3>
+<table><thead><tr><th>비교 항목</th><th>관계형 모델</th><th>문서 모델</th></tr></thead><tbody>
+<tr><td>기본 단위</td><td>테이블의 행</td><td>중첩 가능한 문서</td></tr>
+<tr><td>관련 데이터</td><td>외래 키와 조인</td><td>임베딩 또는 참조</td></tr>
+<tr><td>스키마</td><td>명시적인 열과 제약 조건 중심</td><td>유연한 문서 구조 및 선택적 검증</td></tr>
+<tr><td>적합한 패턴</td><td>공유 데이터, 복잡한 관계와 무결성</td><td>함께 조회하는 계층적 데이터</td></tr>
+<tr><td>주요 비용</td><td>조인, 스키마 변경</td><td>중복 관리, 큰 문서, 참조 조회</td></tr>
+</tbody></table>
+<h3>데이터 모델별 애플리케이션 코드</h3>
+<p>상호 연결이 많은 데이터를 문서에 무분별하게 중복하면 애플리케이션이 갱신 일관성을 유지하는 코드까지 담당하게 된다. 반대로 관계형 모델에서 한 화면을 위해 과도한 조인이 필요하다면 읽기 전용 모델이나 문서 임베딩을 검토할 수 있다.</p>
+<p>일반적인 선택 기준은 데이터의 관계와 질의 패턴이다. 복잡한 다대일·다대다 관계에는 관계형 모델이 잘 맞으며 가변적인 길이의 관계를 자주 탐색한다면 그래프 모델이 자연스럽다. 각 모델의 실제 성능은 데이터 크기, 인덱스와 구현에 따라 달라진다.</p>
+<h3>문서 모델에서의 스키마 유연성</h3>
+<ul>
+<li>쓰기 스키마(schema-on-write) — 데이터를 저장할 때 스키마를 검증한다. 정적 타입 검사와 유사한 점이 있다.</li>
+<li>읽기 스키마(schema-on-read) — 데이터를 읽는 시점에 구조를 해석한다. 동적 타입 검사와 유사한 점이 있다.</li>
+</ul>
+<p>예를 들어 사용자 정보에 전화번호 필드를 추가한다고 하자. 유연한 문서 모델에서는 새 문서에 전화번호를 저장하고, 기존 문서에 필드가 없는 경우를 처리할 수 있다. 관계형 DB에서는 열을 추가하는 스키마 마이그레이션을 수행할 수 있다.</p>
+<p>문서의 유형이 다양하거나 외부 시스템에 의해 구조가 자주 변경될 때는 유연한 스키마가 편리하다. 다만 필드 누락과 타입 불일치에 대응할 필요가 있다.</p>
+<aside>
+<p>👩‍💻 <strong>함께 알아두면 좋은 내용 · 문서 DB의 스키마 검증</strong></p>
+<p>MongoDB도 필드 타입과 범위를 검증하는 스키마 검증 기능을 지원한다. 예를 들어 나이가 숫자여야 한다는 규칙을 설정할 수 있어 문서 구조의 유연성과 데이터 품질을 함께 관리할 수 있다. <a href="https://www.mongodb.com/docs/manual/core/schema-validation/">MongoDB 스키마 검증</a></p>
+</aside>
+<aside>
+<p>👩‍💻 <strong>MySQL의 온라인 DDL 및 즉시 DDL</strong> · 2026-12-30 확인</p>
+<p>과거에는 큰 테이블에 대한 스키마 변경이 전체 복사와 긴 잠금을 유발하기도 했다. MySQL 8.0.12에서 InnoDB의 즉시 열 추가 기능이 도입되었으며, 8.4에서 지원되는 작업은 <code>ALGORITHM=INSTANT</code>로 메타데이터 중심 변경이 가능하다. 작업 종류와 테이블 조건에 따라 재구성이나 잠금이 필요한 경우가 있으므로 실제 적용 전 지원 여부를 확인한다.</p>
+<p><a href="https://dev.mysql.com/doc/refman/8.4/en/innodb-online-ddl-operations.html">MySQL 8.4 온라인 DDL 작업</a></p>
+</aside>
+<h3>질의를 위한 데이터 지역성</h3>
+<p>데이터 지역성은 함께 사용하는 데이터를 가까이 배치해 접근 비용을 줄이는 성질이다. 이력서 전체를 자주 읽는다면 하나의 문서에 경력과 학력을 포함하는 방식이 여러 레코드를 탐색하는 비용을 줄일 수 있다.</p>
+<p>반면 매우 큰 문서에서 작은 필드만 읽거나 배열을 계속 확장하는 패턴이라면 낭비가 발생할 수 있다. 일부 필드만 반환하는 프로젝션과 인덱스, 저장 엔진의 부분 갱신 지원 여부에 따라 읽기와 쓰기 비용은 달라진다. 문서 크기와 배열 증가 가능성을 설계 시 함께 고려해야 한다.</p>
+<h4>지역성을 위한 그룹화 개념이 적용된 다른 사례</h4>
+<ul>
+<li>Google Spanner의 인터리브 테이블은 부모와 자식 행을 함께 배치하는 스키마를 제공한다. <a href="https://cloud.google.com/spanner/docs/schema-and-data-model">Spanner 스키마 문서</a></li>
+<li>Oracle의 인덱스 클러스터는 공통 클러스터 키를 가진 행을 함께 저장하는 방식이다.</li>
+<li>Google Bigtable의 컬럼 패밀리는 관련 컬럼을 논리적으로 그룹화하며 저장·보존 정책을 설계하는 단위로 사용한다. <a href="https://cloud.google.com/bigtable/docs/schema-design">Bigtable 스키마 설계</a></li>
+</ul>
+<h3>문서 데이터베이스와 관계형 데이터베이스의 통합</h3>
+<p>관계형 DB가 반정형 데이터를 지원하고, 문서 DB가 조인과 검증 기능을 제공하면서 두 모델의 기능은 상호 보완적으로 발전하고 있다.</p>
+<h4>관계형 데이터베이스 시스템의 XML 지원</h4>
+<p>일부 관계형 DB는 XML 타입과 XML 내부 질의를 제공한다. 제품별 지원 범위가 다르므로 XML의 부분 갱신과 인덱스 지원은 사용하는 제품에서 확인해야 한다.</p>
+<h4>PostgreSQL</h4>
+<p>PostgreSQL에서는 관계형 테이블 안에 JSON 데이터를 함께 저장하고 질의할 수 있다.</p>
+<aside>
+<p>👩‍💻 <strong>PostgreSQL JSON 지원의 변화</strong> · 2026-12-30 확인</p>
+<p>PostgreSQL 9.2에서 JSON 타입을 제공했고 9.4에서 JSONB 타입을 도입했다. JSONB는 분해된 바이너리 표현을 사용해 반복적인 처리와 인덱싱에 유리하다. 원본 텍스트 보존이 중요한 경우 JSON 타입을 고려할 수 있다.</p>
+<p><a href="https://www.postgresql.org/docs/9.2/datatype-json.html">PostgreSQL 9.2 JSON</a> · <a href="https://www.postgresql.org/docs/9.4/datatype-json.html">PostgreSQL 9.4 JSON 및 JSONB</a></p>
+</aside>
+<h4>RethinkDB</h4>
+<p>RethinkDB는 ReQL에서 조인 연산을 지원한다. 문서 모델을 사용하면서도 다른 테이블의 데이터를 연결해 조회할 수 있는 예다. <a href="https://rethinkdb.com/docs/table-joins/">RethinkDB 조인 문서</a></p>
+<h4>MongoDB</h4>
+<p>MongoDB는 문서 참조와 집계 파이프라인의 조인을 제공한다. DBRef가 존재하더라도 참조 문서를 서버가 일반적으로 자동 역참조하는 것은 아니며, 애플리케이션이나 드라이버가 직접 조회하거나 <code>$lookup</code>을 사용한다. <a href="https://www.mongodb.com/docs/manual/reference/database-references/">MongoDB 문서 참조</a></p>
+<h2>데이터를 위한 질의 언어</h2>
+<p>명령형 언어는 작업을 수행하는 연산과 순서를 구체적으로 지정한다. 선언형 언어는 원하는 결과의 조건과 형태를 표현하여 실행 방법을 처리 엔진에 맡긴다. SQL에서는 필요한 데이터와 조건을 표현하면 질의 최적화기가 실행 계획을 선택할 수 있다. 병렬 실행 여부는 엔진과 질의의 특성에 따라 결정된다.</p>
+<h3>웹에서의 선언형 질의</h3>
+<p>웹에서도 비슷한 차이를 확인할 수 있다. 특정 클래스에 스타일을 적용하려면 CSS로 원하는 결과를 표현할 수 있다.</p>
+<pre><code class="language-css">
+.selected {
+  color: blue;
+}
+</code></pre>
+<p>명령형 JavaScript에서는 해당 요소를 찾아 순회하며 속성을 변경하는 작업을 직접 작성할 수 있다.</p>
+<pre><code class="language-javascript">
+document.querySelectorAll(&quot;.selected&quot;).forEach(element =&gt; {
+  element.style.color = &quot;blue&quot;;
+});
+</code></pre>
+<p>CSS 방식에서는 클래스가 추가되거나 제거되는 경우 브라우저가 스타일을 다시 계산한다. JavaScript 방식에서는 동적으로 변경되는 요소에 대해 코드가 적절한 시점에 다시 실행되도록 관리해야 한다.</p>
+<h3>맵리듀스 질의</h3>
+<p>MapReduce는 데이터를 여러 작업자로 분산하여 처리할 수 있는 프로그래밍 모델이다. Map 함수는 입력을 키-값 쌍으로 변환하고, Shuffle 과정에서 같은 키의 값을 모은 뒤 Reduce 함수가 그룹별 결과를 계산한다.</p>
+<h4>왜 대량 데이터 처리에 적합할까?</h4>
+<p>예를 들어 여러 서버에서 수집한 주문 데이터를 상품별 판매량으로 집계한다고 하자. 각 작업자가 자신의 주문 목록을 읽어 상품별 수량을 출력하고, 같은 상품 ID를 가진 값들을 모아서 합산할 수 있다.</p>
+<p><img alt="두 작업자가 상품별 수량을 Map으로 출력하고 Shuffle이 같은 상품의 값을 모으며 Reduce가 합산하는 흐름" src="./assets/02/map-reduce.svg"></p>
+<p>입력을 여러 파티션으로 분리할 수 있어 Map 단계가 병렬로 실행된다. 중간 결과를 키별로 분배하면 Reduce 역시 서로 다른 키에 대해 분산 처리할 수 있다. 실패한 작업을 재실행할 수 있는 것도 장점이다. 다만 Shuffle 과정에서 네트워크와 디스크 비용이 발생하고 특정 키에 데이터가 몰리면 일부 작업자가 병목이 될 수 있다.</p>
+<h4>MongoDB에서 맵리듀스 함수</h4>
+<p>MongoDB의 기존 MapReduce에서는 JavaScript 함수로 매핑과 축약을 표현한다. 함수는 외부 상태를 변경하거나 추가 DB 조회에 의존하지 않도록 작성하며, Reduce가 부분 결과를 다시 축약할 수 있도록 결과 타입과 연산의 성질을 고려해야 한다. 이를 통해 처리 순서와 재실행에 따른 결과 차이를 줄일 수 있다.</p>
+<aside>
+<p>👩‍💻 <strong>MongoDB 5.0부터 MapReduce 사용 중단 권고</strong> · 2026-12-30 확인</p>
+<p>MongoDB 5.0부터 MapReduce는 deprecated 상태다. 공식 문서는 내장 집계 단계로 표현할 수 있는 경우 집계 파이프라인을 권장한다. 다음은 상품별 수량을 합산하는 예시다.</p>
+<p><a href="https://www.mongodb.com/docs/manual/core/map-reduce/">MongoDB MapReduce 공식 문서</a></p>
+</aside>
+<pre><code class="language-javascript">
+db.orders.aggregate([
+  {
+    $group: {
+      _id: &quot;$productId&quot;,
+      totalQuantity: { $sum: &quot;$quantity&quot; }
+    }
+  }
+])
+</code></pre>
+<h2>그래프형 데이터 모델</h2>
+<p>그래프 모델에서는 객체를 정점(vertex), 객체 사이의 관계를 간선(edge)으로 표현한다. 사람, 지역, 회사 등 서로 다른 유형의 객체를 연결할 수 있으며 친구의 친구, 조직 구조, 이동 경로처럼 연결을 따라 탐색하는 질의에 적합하다.</p>
+<h3>속성 그래프</h3>
+<p>속성 그래프(property graph)는 정점과 간선에 속성을 부여하여 데이터와 관계를 함께 표현한다. 이후 예제에서는 미국에서 태어나 유럽에 거주하는 사람을 조회하는 동일한 가상 데이터를 사용한다. 민지는 보스턴에서 태어나 파리에 거주하며 보스턴은 미국, 파리는 프랑스, 프랑스는 유럽에 속한다고 가정한다.</p>
+<p><img alt="민지에서 BORN_IN 간선은 보스턴으로, LIVING_IN 간선은 파리로 이어진다. 보스턴은 미국에, 파리는 프랑스에, 프랑스는 유럽에 속한다." src="./assets/02/property-graph.svg"></p>
+<h4>정점의 구성 요소</h4>
+<ul>
+<li>고유 식별자</li>
+<li>유입 및 유출 간선과의 연결</li>
+<li>이름 등 키-값 형태의 속성</li>
+<li>제품에 따라 정점 유형을 나타내는 레이블</li>
+</ul>
+<h4>간선의 구성</h4>
+<ul>
+<li>고유 식별자</li>
+<li>시작 정점과 끝 정점</li>
+<li>관계 유형을 나타내는 레이블</li>
+<li>관계에 관한 속성(예를 들어 입사 날짜)</li>
+</ul>
+<h4>속성 그래프의 주요 특징</h4>
+<p>서로 다른 유형의 객체를 관계 유형에 따라 연결하고, 연결된 정점을 탐색할 수 있다. 데이터 구조의 유연성은 제품의 제약 조건과 스키마 정책에 따라 달라진다.</p>
+<h3>사이퍼 질의 언어</h3>
+<p>Cypher는 속성 그래프에서 패턴을 표현하는 질의 언어다. Neo4j의 예제로 가상 데이터를 생성하고 조회해 보자. 빈 예제 그래프에서 한 번 실행하는 것을 전제로 한다.</p>
+<pre><code class="language-cypher">
+CREATE (m:Person {name: '민지'}),
+       (b:Place {name: '보스턴'}),
+       (u:Place {name: '미국'}),
+       (p:Place {name: '파리'}),
+       (f:Place {name: '프랑스'}),
+       (e:Place {name: '유럽'}),
+       (m)-[:BORN_IN]-&gt;(b),
+       (m)-[:LIVING_IN]-&gt;(p),
+       (b)-[:WITHIN]-&gt;(u),
+       (p)-[:WITHIN]-&gt;(f),
+       (f)-[:WITHIN]-&gt;(e);
+</code></pre>
+<pre><code class="language-cypher">
+MATCH (person:Person)-[:BORN_IN]-&gt;(birth:Place)
+      -[:WITHIN*0..]-&gt;(:Place {name: '미국'}),
+      (person)-[:LIVING_IN]-&gt;(home:Place)
+      -[:WITHIN*0..]-&gt;(:Place {name: '유럽'})
+RETURN DISTINCT person.name AS name;
+</code></pre>
+<p><code>WITHIN*0..</code>은 지역 포함 관계를 0개 이상 순회한다. 국가 자체를 출생지로 저장한 경우도 포함하고, 여러 단계로 연결된 도시도 찾을 수 있다. 예상 결과는 민지 한 명이다. <a href="https://neo4j.com/docs/cypher-manual/current/patterns/variable-length-paths/">Neo4j 가변 길이 경로 문서</a></p>
+<h3>SQL 그래프 질의</h3>
+<p>관계형 DB에서도 간선을 테이블로 저장하고 재귀 공통 테이블 식(Recursive CTE)을 통해 가변 길이의 관계를 탐색할 수 있다.</p>
+<p>PostgreSQL을 기준으로 같은 데이터를 표현해 보자. <code>vertices</code>는 정점을, <code>edges</code>는 관계를 저장한다. 예제에서는 독립적인 임시 테이블을 생성한다.</p>
+<pre><code class="language-sql">
+CREATE TEMP TABLE vertices (
+    id integer PRIMARY KEY,
+    name text NOT NULL,
+    kind text NOT NULL
+);
+
+CREATE TEMP TABLE edges (
+    src integer REFERENCES vertices(id),
+    dst integer REFERENCES vertices(id),
+    kind text NOT NULL,
+    PRIMARY KEY (src, dst, kind)
+);
+
+INSERT INTO vertices VALUES
+(1, '민지', 'person'), (2, '보스턴', 'place'),
+(3, '미국', 'place'), (4, '파리', 'place'),
+(5, '프랑스', 'place'), (6, '유럽', 'place');
+
+INSERT INTO edges VALUES
+(1, 2, 'BORN_IN'), (1, 4, 'LIVING_IN'),
+(2, 3, 'WITHIN'), (4, 5, 'WITHIN'),
+(5, 6, 'WITHIN');
+</code></pre>
+<pre><code class="language-sql">
+WITH RECURSIVE contained(place_id, region_id) AS (
+    SELECT id, id
+    FROM vertices
+    WHERE kind = 'place'
+    UNION
+    SELECT c.place_id, e.dst
+    FROM contained c
+    JOIN edges e ON e.src = c.region_id
+       AND e.kind = 'WITHIN'
+)
+SELECT DISTINCT person.name
+FROM vertices person
+JOIN edges born ON born.src = person.id
+    AND born.kind = 'BORN_IN'
+JOIN contained cb ON cb.place_id = born.dst
+JOIN vertices usa ON usa.id = cb.region_id
+    AND usa.name = '미국'
+JOIN edges lives ON lives.src = person.id
+    AND lives.kind = 'LIVING_IN'
+JOIN contained cl ON cl.place_id = lives.dst
+JOIN vertices europe ON europe.id = cl.region_id
+    AND europe.name = '유럽'
+WHERE person.kind = 'person';
+</code></pre>
+<p>첫 번째 SELECT는 모든 지역이 자기 자신에 포함되는 0단계 관계를 만든다. 재귀 SELECT는 상위 지역을 계속 찾아 추가한다. UNION은 이미 얻은 동일한 지역 쌍을 제거하므로 유한한 정점 집합에서 순환 관계가 있더라도 동일한 쌍을 무한히 추가하지 않는다. 이후 출생 지역과 거주 지역의 상위 지역을 조건으로 연결하면 민지가 반환될 것으로 예상된다. <a href="https://www.postgresql.org/docs/current/queries-with.html#QUERIES-WITH-RECURSIVE">PostgreSQL 재귀 질의</a></p>
+<h3>트리플 저장소와 SPARQL</h3>
+<p>트리플 저장소는 데이터를 주어(subject), 서술어(predicate), 목적어(object)의 세 요소로 표현한다. 속성 그래프의 연결 관계와 유사한 정보를 표현할 수 있으나 간선 식별자와 간선의 속성을 직접 다루는 방식 등 모델의 차이가 있다.</p>
+<p>목적어는 다른 자원이나 리터럴이 될 수 있다. RDF에서는 주어와 목적어에 빈 노드도 사용할 수 있고 서술어는 IRI여야 한다.</p>
+<h4>Turtle 형식이란?</h4>
+<p>Turtle(Terse RDF Triple Language)은 RDF 그래프를 사람이 읽기 편한 텍스트로 표현하는 직렬화 형식이다. 아래에서 <code>ex:</code>는 긴 IRI를 줄여 쓰기 위한 접두사이며 각 트리플은 마침표로 끝난다.</p>
+<pre><code class="language-turtle">
+@prefix ex: &lt;https://example.org/graph/&gt; .
+
+ex:minji ex:name &quot;민지&quot; ;
+    ex:bornIn ex:boston ;
+    ex:livingIn ex:paris .
+
+ex:boston ex:within ex:usa .
+ex:paris ex:within ex:france .
+ex:france ex:within ex:europe .
+</code></pre>
+<p>세미콜론은 동일한 주어에 여러 서술어를 연결할 때 사용한다. <code>&quot;민지&quot;</code>는 문자열 리터럴이고 <code>ex:boston</code>은 자원을 식별하는 IRI다. <a href="https://www.w3.org/TR/turtle/">W3C Turtle 표준</a></p>
+<h4>시맨틱 웹</h4>
+<p>시맨틱 웹은 웹상의 데이터를 기계가 의미 있는 관계로 해석하고 연결할 수 있도록 하는 접근 방식이다. HTML로 표시된 도시 이름만 읽는 경우 컴퓨터는 해당 도시가 어느 국가에 속하는지 별도의 로직 없이는 알아내기 어렵다. RDF로 파리와 프랑스 사이의 포함 관계를 표현하면 해당 관계를 직접 질의할 수 있다.</p>
+<p>트리플 저장소를 설명하다 시맨틱 웹이 등장하는 이유는 RDF가 웹에서 서로 다른 데이터의 관계를 표현하고 공유하기 위해 발전해 왔기 때문이다. RDF는 데이터 모델이고 트리플 저장소는 그 데이터를 저장하고 조회하는 시스템이다.</p>
+<p>외부 웹에 데이터를 공개하지 않아도 트리플을 내부 모델로 활용할 수 있다. 예를 들어 사내 문서, 작성자, 팀, 프로젝트 간 관계를 트리플로 저장하면 특정 팀의 프로젝트 문서를 찾거나 여러 관계를 결합할 수 있다. 데이터 공유와 내부의 연결 관계 분석은 각각 독립적으로 활용 가능한 목적이다.</p>
+<h4>RDF 데이터 모델</h4>
+<p>RDF(Resource Description Framework)는 자원을 IRI(Internationalized Resource Identifier)로 식별하고 관계를 트리플로 표현한다. 여러 시스템에서 서로 같은 자원을 가리키는 IRI를 사용하면 데이터를 합쳤을 때 관련 정보를 연결할 수 있다.</p>
+<p>예를 들어 A 시스템은 민지가 파리에 거주한다는 사실을, B 시스템은 파리가 프랑스에 속한다는 사실을 갖고 있다고 하자. 두 시스템에서 파리를 같은 IRI인 <code>https://example.org/graph/paris</code>로 표현한다면 두 그래프를 합쳐 관계를 순회할 수 있다.</p>
+<p><img alt="서로 다른 두 RDF 그래프에서 같은 파리 IRI를 사용하는 경우 민지의 거주지와 프랑스의 포함 관계를 연결할 수 있다." src="./assets/02/rdf-link.svg"></p>
+<p>IRI는 자원의 식별자이며 항상 해당 주소에서 웹 페이지를 제공해야 하는 것은 아니다. 서로 다른 IRI를 쓰는 경우에는 어휘 매핑이나 동일성 관계를 별도로 정의해야 한다. RDF가 모든 의미적 차이를 자동으로 해결하는 것은 아니다. <a href="https://www.w3.org/TR/rdf11-concepts/">W3C RDF 1.1 개념</a></p>
+<h4>SPARQL 질의 언어</h4>
+<p>SPARQL은 RDF 데이터에서 트리플 패턴을 찾아 결과를 반환하는 질의 언어다. 앞서 작성한 Turtle 데이터를 적재했다는 가정하에 같은 조건을 조회한다.</p>
+<pre><code class="language-sparql">
+PREFIX ex: &lt;https://example.org/graph/&gt;
+
+SELECT DISTINCT ?name
+WHERE {
+  ?person ex:name ?name ;
+          ex:bornIn ?birth ;
+          ex:livingIn ?home .
+  ?birth ex:within* ex:usa .
+  ?home ex:within* ex:europe .
+}
+</code></pre>
+<p><code>ex:within*</code>은 포함 관계를 0개 이상 순회하는 속성 경로(property path)다. RDF에서는 이름 같은 속성과 거주지 같은 연결이 모두 서술어를 사용하는 트리플이므로 동일한 패턴 매칭 방식으로 조회할 수 있다. 예상 결과는 민지다. <a href="https://www.w3.org/TR/sparql11-query/#propertypaths">W3C SPARQL 1.1 질의 언어</a></p>
+<h4>코다실 네트워크 모델과 그래프 모델은 어떤 점이 다를까?</h4>
+<p>두 모델 모두 여러 관계를 통해 레코드나 정점을 연결할 수 있다. 가장 큰 차이는 논리적 관계를 표현하고 탐색하는 방식이다.</p>
+<table><thead><tr><th>항목</th><th>코다실 네트워크 모델</th><th>현대 그래프 모델</th></tr></thead><tbody>
+<tr><td>관계 표현</td><td>스키마에서 정의된 레코드 집합</td><td>정점과 간선 또는 RDF 트리플</td></tr>
+<tr><td>질의 방식</td><td>애플리케이션이 접근 경로를 명시하는 탐색</td><td>패턴 매칭과 경로 질의, 탐색 API 등</td></tr>
+<tr><td>관계 변경</td><td>정의된 접근 구조의 영향을 받음</td><td>새로운 관계 유형과 패턴을 비교적 유연하게 표현</td></tr>
+<tr><td>대표 예</td><td><code>FIND</code> 등의 탐색 연산</td><td>Cypher, SPARQL</td></tr>
+</tbody></table>
+<p>현대 그래프 DB에도 명시적으로 경로를 이동하는 API가 있고, 코다실에도 다양한 관계를 표현할 수 있었다. 현대 모델은 논리적인 관계 패턴을 선언하고 실행 엔진에 탐색을 맡길 수 있는 선택지가 있다는 점이 중요하다.</p>
+<h3>초석: 데이터로그</h3>
+<p>데이터로그(Datalog)는 사실(fact)과 규칙(rule)을 기반으로 새로운 사실을 추론하는 선언형 논리 질의 언어다. 트리플과 비슷한 이항 술어뿐 아니라 여러 인자를 갖는 관계도 표현할 수 있다.</p>
+<p>다음은 Soufflé Datalog 문법으로 동일한 가상 데이터를 표현한 예다. ASCII 식별자를 사용하고 결과의 이름은 문자열로 표현한다.</p>
+<pre><code class="language-prolog">
+.decl person(p:symbol, name:symbol)
+.decl born(p:symbol, place:symbol)
+.decl living(p:symbol, place:symbol)
+.decl place(x:symbol)
+.decl within(child:symbol, parent:symbol)
+.decl region(x:symbol, y:symbol)
+.decl migrant(name:symbol)
+.output migrant
+
+person(&quot;minji&quot;, &quot;민지&quot;).
+born(&quot;minji&quot;, &quot;boston&quot;).
+living(&quot;minji&quot;, &quot;paris&quot;).
+place(&quot;boston&quot;).
+place(&quot;usa&quot;).
+place(&quot;paris&quot;).
+place(&quot;france&quot;).
+place(&quot;europe&quot;).
+within(&quot;boston&quot;, &quot;usa&quot;).
+within(&quot;paris&quot;, &quot;france&quot;).
+within(&quot;france&quot;, &quot;europe&quot;).
+
+region(x, x) :- place(x).
+region(x, z) :- region(x, y), within(y, z).
+
+migrant(name) :-
+    person(p, name), born(p, b), living(p, h),
+    region(b, &quot;usa&quot;), region(h, &quot;europe&quot;).
+</code></pre>
+<p><code>region</code> 규칙은 각 지역의 직접·간접 상위 지역을 찾아낸다. <code>migrant</code> 규칙은 지리 관계와 사람의 출생지 및 거주지를 결합한다. 예상 결과는 민지다. <a href="https://souffle-lang.github.io/tutorial">Soufflé Datalog 튜토리얼</a></p>
+<h4>컴퓨터과학에서 프롤로그란?</h4>
+<p>프롤로그(Prolog)는 사실과 규칙을 정의한 뒤 질의를 통해 논리적으로 성립하는 해를 찾는 프로그래밍 언어다. 예를 들어 A가 B의 부모이고 B가 C의 부모라고 정의하면 규칙을 통해 A가 C의 조상이라는 관계를 추론할 수 있다.</p>
+<pre><code class="language-prolog">
+parent(a, b).
+parent(b, c).
+ancestor(X, Y) :- parent(X, Y).
+ancestor(X, Y) :- parent(X, Z), ancestor(Z, Y).
+</code></pre>
+<p>Prolog 인터프리터에서 <code>?- ancestor(a, c).</code>를 입력하면 참이라는 결과를 기대할 수 있다. <a href="https://www.swi-prolog.org/pldoc/man?section=quickstart">SWI-Prolog 시작 가이드</a></p>
+<p>Datalog는 Prolog와 관련된 제한적인 논리 언어 계열이다. 기본 Datalog는 함수 기호와 무한한 항 생성이 제한되며, 유한한 사실 집합에서 규칙을 반복 적용하여 고정점에 도달하는 방식으로 이해할 수 있다. 반면 Prolog의 일반적인 실행 방식은 목표를 증명하기 위한 탐색과 백트래킹에 의존한다.</p>
+<p>Datalog에서 <code>:-</code> 오른쪽의 조건을 만족하는 사실이 발견되면 왼쪽 술어에 해당하는 결과가 도출된다. 이렇게 정의한 중간 관계를 다른 규칙에서 다시 사용해 복잡한 질의를 작은 단위로 나누어 표현할 수 있다.</p>
+<h2>마무리</h2>
+<p>NoSQL에는 문서 데이터베이스, 그래프 데이터베이스를 비롯한 여러 저장소 유형이 존재한다. 관계형 모델과 함께 각 모델이 제공하는 데이터 구조와 질의 방법을 이해하면 애플리케이션의 요구에 맞는 저장소를 선택할 수 있다.</p>
+<h3>언급되지 않은 데이터 모델의 사례</h3>
+<table><thead><tr><th>모델</th><th>주요 특징</th><th>활용 예</th></tr></thead><tbody>
+<tr><td>키-값</td><td>키를 통해 값을 조회</td><td>캐시, 세션</td></tr>
+<tr><td>와이드 컬럼</td><td>행 키와 컬럼 패밀리 중심</td><td>대규모 이벤트 저장</td></tr>
+<tr><td>시계열</td><td>시간축을 중심으로 기록과 집계</td><td>센서, 모니터링</td></tr>
+<tr><td>검색 색인</td><td>토큰과 역색인 중심의 검색</td><td>문서 전문 검색</td></tr>
+<tr><td>공간 데이터 모델</td><td>좌표와 도형의 관계</td><td>위치 검색, 지도</td></tr>
+</tbody></table>
+<p>데이터 모델을 선택할 때는 가장 자주 수행할 질의, 데이터의 관계와 크기, 변경 빈도, 무결성 요구사항부터 생각해 보자. 여러 모델을 조합할 필요가 있다면 운영과 동기화 비용도 함께 고려해야 한다.</p></article></body></html>
